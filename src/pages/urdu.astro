@@ -6,7 +6,7 @@ import Footer from "../components/Footer.astro";
 import HomePublications from "../components/HomePublications.astro";
 import ColorScript from "../components/ColorScript.astro";
 import Tags from "../components/Tags.astro";
-import { SITE_TITLE_URDU, SITE_DESCRIPTION } from "../config";
+import { SITE_TITLE_URDU, SITE_DESCRIPTION_URDU } from "../config";
 import getTags from "../scripts/getTags";
 import Analytics from "@vercel/analytics/astro";
 
@@ -18,7 +18,7 @@ const tags = getTags(publications);
 <html lang="ur" dir="rtl">
   <BaseHead
     title={SITE_TITLE_URDU + " - اردو"}
-    description={SITE_DESCRIPTION}
+    description={SITE_DESCRIPTION_URDU}
   />
   <body dir="rtl">
     <HeaderUrdu />
@@ -26,11 +26,22 @@ const tags = getTags(publications);
       <section>
         <h2>اے ہم سفر</h2>
         <p>
-          میں ہوں عبدالرافع، <a href="https://nust.edu.pk">نسٹ (NUST)</a> کی حسین
-          وادیوں میں علم کا ایک ادنیٰ مسافر، جہاں میں سافٹ ویئر انجینئرنگ کے پیچ
-          و خم سلجھا رہا ہوں، اور اب یہ سفر اپنے آخری پڑاؤ (سینئر سال) پر ہے۔ میری
-          جستجو کا محور، میری آوارگی کا مرکز، 'ملٹی موڈل ریپریزنٹیشن لرننگ' اور بائیو
-          میڈیکل امیجنگ کے ان سلجھے رازوں کی کھوج ہے۔
+          میں ہوں عبدالرافع، <a href="https://purdue.edu"
+            >پرڈو یونیورسٹی (Purdue)</a
+          > میں بائیو میڈیکل انجینئرنگ کی پی ایچ ڈی کے پہلے سال کا ایک ادنیٰ مسافر،
+          جہاں میں <a href="https://www.linkedin.com/in/rachel-surowiec/"
+            >ڈاکٹر ریچل سورووِیک (Dr. Rachel K. Surowiec)</a
+          > کی زیرِ نگرانی بطور گریجویٹ ریسرچ اسسٹنٹ کام کر رہا ہوں۔ میری جستجو کا
+          محور، میری آوارگی کا مرکز، طبی تصاویر کا تجزیہ، 'ملٹی موڈل ریپریزنٹیشن
+          لرننگ' اور بائیو میڈیکل امیجنگ کے الجھے رازوں کی کھوج ہے۔ ان دنوں کلینیکل
+          سی ٹی سکینز میں چھپی ہڈیوں کی کہانی پڑھ رہا ہوں، تاکہ ان کی صحت کو بہتر
+          سمجھا جا سکے۔
+        </p>
+
+        <p>
+          اس سفر کا آغاز <a href="https://nust.edu.pk">نسٹ (NUST)</a> کی حسین
+          وادیوں سے ہوا، جہاں میں نے سافٹ ویئر انجینئرنگ کے پیچ و خم سلجھائے اور
+          بیچلرز کی ڈگری مکمل کی۔
         </p>
 
         <p>

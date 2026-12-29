@@ -4,39 +4,36 @@ import BaseHead from "../../components/BaseHead.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import Post from "../../components/Post.astro";
+import Publication from "../../components/Publication.astro";
 import ColorScript from "../../components/ColorScript.astro";
 
 import { SITE_TITLE, SITE_DESCRIPTION } from "../../config";
+import getTags from "../../scripts/getTags";
 
 export async function getStaticPaths() {
-	let posts = await getCollection("posts");
-	const tags = posts.reduce((allTags, post) => {
-		const postTags = post.data.tags;
-		if (postTags) {
-			postTags.forEach((tag) => {
-				if (!allTags[tag]) {
-					allTags[tag] = [];
-				}
-				allTags[tag].push(post);
-			});
-		}
-		return allTags;
-	}, {});
+	const posts = await getCollection("posts");
+	const publications = await getCollection("publications");
+	const withTag = (entries, tag) =>
+		entries.filter((entry) => entry.data.tags.includes(tag));
 
-	return Object.keys(tags).map((t) => {
+	return getTags([...posts, ...publications]).map((tag) => {
 		return {
-			params: { tag: t },
-			props: { tag: tags[t] },
+			params: { tag },
+			props: {
+				posts: withTag(posts, tag),
+				publications: withTag(publications, tag),
+			},
 		};
 	});
 }
 
-const { tag } = Astro.props;
+const { posts, publications } = Astro.props;
 const { tag: currentTag } = Astro.params;
 
-let sortedPosts = tag.sort(
-	(a, b) => new Date(b.data.added).valueOf() - new Date(a.data.added).valueOf(),
-);
+const newestFirst = (a, b) =>
+	new Date(b.data.added).valueOf() - new Date(a.data.added).valueOf();
+posts.sort(newestFirst);
+publications.sort(newestFirst);
 ---
 
 <!DOCTYPE html>
@@ -46,17 +43,38 @@ let sortedPosts = tag.sort(
 		<Header />
 		<main>
 			<content>
-				<h3>Posts tagged with "{currentTag}"</h3>
-				<ul class="tags-list">
-					{
-						sortedPosts.map(
-							({
-								url,
-								data: { description, slug, title, tags, added: date },
-							}) => <Post {url} {description} {date} {slug} {title} {tags} />
-						)
-					}
-				</ul>
+				{
+					publications.length > 0 && (
+						<>
+							<h3>Publications tagged with "{currentTag}"</h3>
+							<ul class="tags-list">
+								{publications.map(
+									({
+										data: { description, slug, title, tags, added: date },
+									}) => (
+										<Publication {description} {date} {slug} {title} {tags} />
+									),
+								)}
+							</ul>
+						</>
+					)
+				}
+				{
+					posts.length > 0 && (
+						<>
+							<h3>Posts tagged with "{currentTag}"</h3>
+							<ul class="tags-list">
+								{posts.map(
+									({
+										data: { description, slug, title, tags, added: date },
+									}) => (
+										<Post {description} {date} {slug} {title} {tags} />
+									),
+								)}
+							</ul>
+						</>
+					)
+				}
 			</content>
 			<Footer />
 		</main>

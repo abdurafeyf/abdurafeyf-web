@@ -4,7 +4,7 @@ import HeaderUrdu from "../../components/HeaderUrdu.astro";
 import Footer from "../../components/Footer.astro";
 import ColorScript from "../../components/ColorScript.astro";
 import Analytics from "@vercel/analytics/astro";
-import { SITE_TITLE_URDU, SITE_DESCRIPTION } from "../../config";
+import { SITE_TITLE_URDU, SITE_DESCRIPTION_URDU } from "../../config";
 
 // TODO: Define art pieces with title, image, caption, and category
 const artPieces = [
@@ -26,7 +26,7 @@ const categoryColors = {
 
 <!doctype html>
 <html lang="ur" dir="rtl">
-  <BaseHead title={SITE_TITLE_URDU + " - فن"} description={SITE_DESCRIPTION} />
+  <BaseHead title={SITE_TITLE_URDU + " - فن"} description={SITE_DESCRIPTION_URDU} />
   <body dir="rtl">
     <HeaderUrdu />
     <main>
