@@ -1,12 +1,20 @@
 ---
-const { slug, title, tags, description, date } = Astro.props;
+const {
+  slug,
+  title,
+  tags,
+  description,
+  date,
+  base = "/publications",
+  locale = "en-us",
+} = Astro.props;
 ---
 
 <li class="publication">
-  <a href={`/publications/${slug}/`} class="title">{title}</a>
+  <a href={`${base}/${slug}/`} class="title">{title}</a>
   <time datetime={date}>
     {
-      new Date(date).toLocaleDateString("en-us", {
+      new Date(date).toLocaleDateString(locale, {
         year: "numeric",
         month: "short",
         day: "numeric",

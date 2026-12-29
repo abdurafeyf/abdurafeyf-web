@@ -26,4 +26,14 @@ const publications = defineCollection({
 	}),
 });
 
-export const collections = { posts, publications };
+// Plain-language Urdu summaries. `slug` must match the English publication.
+const publicationsUrdu = defineCollection({
+	loader: glob({ pattern: "*.md", base: "./publications/urdu" }),
+	schema: z.object({
+		title: z.string(),
+		slug: z.string(),
+		description: z.string(),
+	}),
+});
+
+export const collections = { posts, publications, publicationsUrdu };

@@ -1,0 +1,21 @@
+---
+import Publication from "./Publication.astro";
+import getUrduPublications from "../scripts/getUrduPublications";
+
+const publications = await getUrduPublications();
+---
+
+<ul class="publications-list">
+  {
+    publications.map(({ summary, original }) => (
+      <Publication
+        title={summary.data.title}
+        description={summary.data.description}
+        slug={summary.data.slug}
+        date={original.data.added}
+        base="/urdu/publications"
+        locale="ur-PK"
+      />
+    ))
+  }
+</ul>

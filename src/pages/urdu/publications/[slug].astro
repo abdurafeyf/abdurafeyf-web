@@ -1,0 +1,57 @@
+---
+import { render } from "astro:content";
+import Analytics from "@vercel/analytics/astro";
+import BaseHead from "../../../components/BaseHead.astro";
+import HeaderUrdu from "../../../components/HeaderUrdu.astro";
+import Footer from "../../../components/Footer.astro";
+import ColorScript from "../../../components/ColorScript.astro";
+import getUrduPublications from "../../../scripts/getUrduPublications";
+
+export async function getStaticPaths() {
+  const publications = await getUrduPublications();
+
+  return publications.map((publication) => ({
+    params: { slug: publication.summary.data.slug },
+    props: publication,
+  }));
+}
+
+const { summary, original } = Astro.props;
+const { Content } = await render(summary);
+const date = new Date(original.data.added).toLocaleDateString("ur-PK", {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+});
+---
+
+<!doctype html>
+<html lang="ur" dir="rtl">
+  <BaseHead
+    title={summary.data.title}
+    description={summary.data.description}
+  />
+  <body dir="rtl">
+    <HeaderUrdu />
+    <main>
+      <article>
+        <h1 class="article-title">{summary.data.title}</h1>
+        <time>{date}</time>
+        <p>
+          اصل مقالہ: <a
+            href={`/publications/${original.data.slug}/`}
+            lang="en"
+            dir="ltr">{original.data.title}</a
+          >
+        </p>
+        <hr />
+        <div class="blog-publication">
+          <Content />
+        </div>
+      </article>
+    </main>
+    <Footer />
+    <ColorScript />
+    <Analytics />
+  </body>
+</html>

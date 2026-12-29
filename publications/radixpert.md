@@ -10,7 +10,7 @@ tags:
 added: 2025-05-29T19:00:00.000Z
 ---
 
-[See paper here](https://assets.tina.io/1fb09d03-9237-4c49-aaa9-d024a83c7ac7/Radixpert_A_Multimodal_Approach_to_Medical_Imaging.pdf)
+[See paper here](/assets/Radixpert_A_Multimodal_Approach_to_Medical_Imaging.pdf)
 
 # Abstract
 

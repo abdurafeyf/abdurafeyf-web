@@ -10,7 +10,7 @@ tags:
 added: 2025-09-11T19:00:00.000Z
 ---
 
-[See paper here](https://assets.tina.io/1fb09d03-9237-4c49-aaa9-d024a83c7ac7/reconstructionOfImagesReview.pdf)
+[See paper here](/assets/reconstructionOfImagesReview.pdf)
 
 # Abstract
 

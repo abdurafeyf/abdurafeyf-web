@@ -5,6 +5,8 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
 	site: "https://abdurafeyf.vercel.app/",
 	base: "/",
+	// Keep the spaces between inline links (Astro 7 strips them by default).
+	compressHTML: true,
 	integrations: [sitemap()],
 	markdown: {
 		shikiConfig: {

@@ -1,6 +1,7 @@
 ---
 import BaseHead from "../../components/BaseHead.astro";
 import HeaderUrdu from "../../components/HeaderUrdu.astro";
+import UrduPublications from "../../components/UrduPublications.astro";
 import Footer from "../../components/Footer.astro";
 import ColorScript from "../../components/ColorScript.astro";
 import Analytics from "@vercel/analytics/astro";
@@ -17,11 +18,10 @@ import { SITE_TITLE_URDU, SITE_DESCRIPTION_URDU } from "../../config";
     <HeaderUrdu />
     <main>
       <section>
-        <h2>مطبوعات جلد دستیاب ہوں گی</h2>
-        <p>
-          اردو میں مطبوعات پر کام جاری ہے۔ آپ جلد ہی ان کو یہاں دیکھ سکیں گے۔
-        </p>
+        <h2>مطبوعات</h2>
+        <p>میرے تحقیقی کام کے مختصر خلاصے، آسان اردو میں۔</p>
       </section>
+      <UrduPublications />
     </main>
     <Footer />
     <ColorScript />
