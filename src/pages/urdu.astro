@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BaseHead from "../components/BaseHead.astro";
-import HeaderUrdu from "../components/HeaderUrdu.astro";
+import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import UrduPublications from "../components/UrduPublications.astro";
 import ColorScript from "../components/ColorScript.astro";
@@ -21,7 +21,7 @@ const tags = getTags(publications);
     description={SITE_DESCRIPTION_URDU}
   />
   <body dir="rtl">
-    <HeaderUrdu />
+    <Header lang="ur" />
     <main>
       <section>
         <h2>اے ہم سفر</h2>

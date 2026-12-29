@@ -2,7 +2,7 @@
 import { render } from "astro:content";
 import Analytics from "@vercel/analytics/astro";
 import BaseHead from "../../../components/BaseHead.astro";
-import HeaderUrdu from "../../../components/HeaderUrdu.astro";
+import Header from "../../../components/Header.astro";
 import Footer from "../../../components/Footer.astro";
 import ColorScript from "../../../components/ColorScript.astro";
 import getUrduPublications from "../../../scripts/getUrduPublications";
@@ -32,7 +32,7 @@ const date = new Date(original.data.added).toLocaleDateString("ur-PK", {
     description={summary.data.description}
   />
   <body dir="rtl">
-    <HeaderUrdu />
+    <Header lang="ur" />
     <main>
       <article>
         <h1 class="article-title">{summary.data.title}</h1>

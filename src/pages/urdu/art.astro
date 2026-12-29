@@ -1,6 +1,6 @@
 ---
 import BaseHead from "../../components/BaseHead.astro";
-import HeaderUrdu from "../../components/HeaderUrdu.astro";
+import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import ColorScript from "../../components/ColorScript.astro";
 import Analytics from "@vercel/analytics/astro";
@@ -28,7 +28,7 @@ const categoryColors = {
 <html lang="ur" dir="rtl">
   <BaseHead title={SITE_TITLE_URDU + " - فن"} description={SITE_DESCRIPTION_URDU} />
   <body dir="rtl">
-    <HeaderUrdu />
+    <Header lang="ur" />
     <main>
       <section class="art-intro">
         <h2>نوادرات کا اشاریہ</h2>

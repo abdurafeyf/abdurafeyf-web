@@ -1,13 +1,10 @@
 ---
 const { href, class: className, ...props } = Astro.props;
-let isActive;
 
-if (href === "/") {
-	isActive = Astro.url.pathname === href;
-} else {
-	isActive = Astro.url.pathname.startsWith(href);
-}
-
+// Home links only match their own page; section links also match pages inside.
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isHome = href === "/" || href === "/urdu";
+const isActive = path === href || (!isHome && path.startsWith(`${href}/`));
 ---
 
 <a href={href} class:list={[className, { active: isActive }]} {...props}>

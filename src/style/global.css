@@ -128,11 +128,17 @@ nav {
 	backdrop-filter: blur(1px);
 }
 
-nav a {
-	margin: 25px 0;
+nav ul {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0 1.4rem;
+	margin: 1.25rem 0;
+	padding: 0;
+	list-style: none;
 }
-nav a:not(:last-child) {
-	padding: 0 12px 0 0;
+nav a {
+	padding: 0.4rem 0;
 }
 
 hr {
@@ -237,17 +243,6 @@ h3 {
 	text-align: center;
 }
 
-.header-section {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	flex-wrap: wrap;
-}
-
-.header-frame {
-	max-width: 350px;
-}
-
 article :not(.article-title) {
 	line-height: 1.8;
 }
@@ -283,7 +278,35 @@ ul li time {
 }
 
 @media (max-width: 600px) {
-	nav a:not(:last-child) {
+	html {
 		padding: 0;
 	}
+	nav ul {
+		gap: 0 0.75rem;
+		font-size: 0.85rem;
+	}
+}
+
+/* Urdu: Nastaliq letters slope downwards, so they need much taller lines. */
+html:lang(ur),
+html:lang(ur) body {
+	font-family: "Noto Nastaliq Urdu", "iA Writer Mono", serif;
+}
+html:lang(ur) body,
+html:lang(ur) main,
+html:lang(ur) article :not(.article-title) {
+	line-height: 2.3;
+}
+html:lang(ur) :is(h1, h2, h3, .article-title) {
+	line-height: 2;
+}
+html:lang(ur) a {
+	text-underline-offset: 0.7em;
+	text-decoration-thickness: 2px;
+}
+html:lang(ur) :is(time, em, blockquote) {
+	font-style: normal;
+}
+html:lang(ur) [lang="en"] {
+	font-family: "iA Writer Mono", monospace;
 }
